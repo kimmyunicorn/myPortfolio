@@ -44,8 +44,8 @@
   --ocean-accent: #bfe8e6;
 
   /* Type */
-  --font-body: 'Courier Prime', 'Courier New', ui-monospace, monospace;
-  --font-display: 'Gochi Hand', 'Bradley Hand', 'Segoe Print', cursive; /* handwritten titles */
+  --font-body: 'IBM Plex Mono', 'Courier New', ui-monospace, monospace; /* thin typewriter mono */
+  --font-display: 'Twinkle Star', 'Segoe Print', cursive; /* curly handwritten titles */
   --font-hand: var(--font-display);
   --font-lyric: var(--font-body);
   --font-tech: var(--font-body);

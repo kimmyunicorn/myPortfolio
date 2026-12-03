@@ -124,12 +124,20 @@ ul {
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--step-4);
-  line-height: 1;
+  line-height: 1.05;
   letter-spacing: 0.01em;
   color: var(--pink);
-  -webkit-text-stroke: 1.5px #fff;
-  paint-order: stroke fill;
-  text-shadow: 0 3px 0 rgb(0 0 0 / 0.35);
+  /* Thicken the curly letters in pink, then outline them in white */
+  -webkit-text-stroke: 0.05em var(--pink);
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+    drop-shadow(0 4px 0 rgb(0 0 0 / 0.35));
+}
+/* Thin white curly titles (like a product name) */
+.curly {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: 0.02em;
 }
 .section__intro {
   color: var(--soft-on-dark);

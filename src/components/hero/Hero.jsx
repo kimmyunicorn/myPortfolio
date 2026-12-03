@@ -70,7 +70,7 @@ export default function Hero() {
             <span>kimberly</span>
           </span>
           <span className="hero__line hero__line--2">
-            <span>camanero</span>
+            <span>camañero</span>
           </span>
         </h1>
 

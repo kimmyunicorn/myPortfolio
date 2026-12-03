@@ -36,7 +36,7 @@ export const portrait = {
   widths: [640, 1000, 1500],
   width: 1500,
   height: 1998,
-  alt: 'Portrait of Kimberly Camanero smiling, wearing a navy jacket',
+  alt: 'Portrait of Kimberly Camañero smiling, wearing a navy jacket',
   local: true, // bundled with the site so the hero never waits on the CDN
   // WebP only: with a transparent background, AVIF came out larger than WebP for this image.
   formats: ['webp'],

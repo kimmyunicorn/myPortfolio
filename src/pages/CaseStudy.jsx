@@ -83,7 +83,7 @@ export default function CaseStudy({ slug }) {
           </div>
 
           <div className="cs__info">
-            <h1 className="script-title cs__title">{p.title.toLowerCase()}</h1>
+            <h1 className="curly cs__title">{p.title.toLowerCase()}</h1>
             <p className="cs__category">{p.category.toLowerCase()}</p>
             {meta.length > 0 && (
               <dl className="cs__meta">

@@ -104,7 +104,7 @@ export default function Nav() {
             <span aria-hidden="true" />
           </button>
 
-          <Link to="/#home" className="bar__mark" aria-label="Kimberly Camanero, home">
+          <Link to="/#home" className="bar__mark" aria-label="Kimberly Camañero, home">
             kc
           </Link>
 

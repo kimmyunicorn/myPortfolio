@@ -3,7 +3,7 @@ import { SakuraOutline } from '../sakura/Sakura.jsx';
 
 // A playful "engineer license" ID card — every field comes from Kimberly's real background.
 const FIELDS = [
-  ['name', 'kimberly camanero'],
+  ['name', 'kimberly camañero'],
   ['class', 'robotics + software engineer'],
   ['based in', 'new york city'],
   ['education', 'uc santa cruz · nyu (m.s. in progress)'],
@@ -13,7 +13,7 @@ const FIELDS = [
 export default function IdCard() {
   const opts = { local: portrait.local };
   return (
-    <figure className="idcard" aria-label="Engineer license card for Kimberly Camanero">
+    <figure className="idcard" aria-label="Engineer license card for Kimberly Camañero">
       <header className="idcard__top">
         <span className="idcard__title">engineer license</span>
         <span className="pill">id kc-2026</span>
@@ -39,7 +39,7 @@ export default function IdCard() {
       </div>
 
       <figcaption className="idcard__sig">
-        <span aria-hidden="true">kimberly camanero</span>
+        <span aria-hidden="true">kimberly camañero</span>
         <small>signature</small>
       </figcaption>
 
