@@ -67,7 +67,14 @@ export default function Hero() {
         {/* Name sits behind the portrait */}
         <h1 id="hero-title" className="hero__name">
           <span className="hero__line hero__line--1">
-            <span>Kimberly</span>
+            <span>
+              {/* A straight, hand-drawn K (the curly font's K bends too much) */}
+              <span className="visually-hidden">K</span>
+              <svg className="hero__k" viewBox="0 0 60 100" aria-hidden="true" focusable="false">
+                <path d="M14 8 L14 92 M50 10 L16 56 M27 42 L52 90" />
+              </svg>
+              imberly
+            </span>
           </span>
           <span className="hero__line hero__line--2">
             <span>Camañero</span>
