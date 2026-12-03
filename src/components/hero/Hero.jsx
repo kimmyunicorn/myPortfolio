@@ -67,10 +67,10 @@ export default function Hero() {
         {/* Name sits behind the portrait */}
         <h1 id="hero-title" className="hero__name">
           <span className="hero__line hero__line--1">
-            <span>kimberly</span>
+            <span>Kimberly</span>
           </span>
           <span className="hero__line hero__line--2">
-            <span>camañero</span>
+            <span>Camañero</span>
           </span>
         </h1>
 
@@ -98,17 +98,17 @@ export default function Hero() {
           ))}
         </ul>
         <p className="hero__tagline">
-          <Typewriter text={site.tagline.toLowerCase()} start={ready} delay={1300} />
+          <Typewriter text={site.tagline} start={ready} delay={1300} />
         </p>
         <div className="hero__ctas">
           <a className="btn" href="#projects">
-            explore my work
+            Explore my work
           </a>
           <a className="btn btn--ghost" href="#about">
-            about me
+            About me
           </a>
           <a className="btn btn--ghost" href="#contact">
-            contact
+            Contact
           </a>
         </div>
       </div>

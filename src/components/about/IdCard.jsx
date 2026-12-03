@@ -3,11 +3,11 @@ import { SakuraOutline } from '../sakura/Sakura.jsx';
 
 // A playful "engineer license" ID card — every field comes from Kimberly's real background.
 const FIELDS = [
-  ['name', 'kimberly camañero'],
-  ['class', 'robotics + software engineer'],
-  ['based in', 'new york city'],
-  ['education', 'uc santa cruz · nyu (m.s. in progress)'],
-  ['endorsements', 'computer vision, autonomy, embedded'],
+  ['Name', 'Kimberly Camañero'],
+  ['Class', 'Robotics + Software Engineer'],
+  ['Based in', 'New York City'],
+  ['Education', 'UC Santa Cruz · NYU (M.S. in progress)'],
+  ['Endorsements', 'Computer vision, autonomy, embedded'],
 ];
 
 export default function IdCard() {
@@ -15,8 +15,8 @@ export default function IdCard() {
   return (
     <figure className="idcard" aria-label="Engineer license card for Kimberly Camañero">
       <header className="idcard__top">
-        <span className="idcard__title">engineer license</span>
-        <span className="pill">id kc-2026</span>
+        <span className="idcard__title">Engineer License</span>
+        <span className="pill">ID KC-2026</span>
       </header>
 
       <div className="idcard__body">
@@ -39,8 +39,8 @@ export default function IdCard() {
       </div>
 
       <figcaption className="idcard__sig">
-        <span aria-hidden="true">kimberly camañero</span>
-        <small>signature</small>
+        <span aria-hidden="true">Kimberly Camañero</span>
+        <small>Signature</small>
       </figcaption>
 
       <SakuraOutline size={54} className="idcard__bloom" />

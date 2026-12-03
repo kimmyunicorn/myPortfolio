@@ -30,7 +30,7 @@ function Entry({ item, index }) {
         {expandable && (
           <>
             <button className="tl__toggle" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((o) => !o)}>
-              {open ? 'hide details' : 'show details'}
+              {open ? 'Hide details' : 'Show details'}
               <span className="tl__chev" aria-hidden="true" />
             </button>
             <div id={panelId} className="tl__panel" role="region" aria-label={`${item.role} details`}>
@@ -47,7 +47,7 @@ function Entry({ item, index }) {
                 )}
                 {item.project && (
                   <Link className="tl__case" to={`/projects/${item.project}`} tabIndex={open ? 0 : -1}>
-                    read the case study ›
+                    Read the case study ›
                   </Link>
                 )}
               </div>
@@ -59,7 +59,7 @@ function Entry({ item, index }) {
           <ul className="tl__verify">
             {item.verify.map((v) => (
               <li key={v} className="todo">
-                to confirm: {v}
+                To confirm: {v}
               </li>
             ))}
           </ul>
@@ -78,10 +78,10 @@ export default function Experience() {
       <div className="wrap">
         <header className="section__head">
           <h2 id="experience-title" className="section__title">
-            experience
+            Experience
           </h2>
           <p className="section__intro">
-            from electrical engineering internships to leading robotics teams and building perception systems.
+            From electrical engineering internships to leading robotics teams and building perception systems.
           </p>
         </header>
 

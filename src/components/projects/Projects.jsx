@@ -9,8 +9,8 @@ export const publicResults = (p) => (p.disclosure && !p.disclosure.approved ? []
 /** Small pill labels on a card, like "sold out" / "30% off" on a shop item. */
 function labelsFor(p) {
   const labels = [];
-  if (p.visibility === 'summary-only') labels.push({ text: 'company work' });
-  if (p.role) labels.push({ text: p.role.toLowerCase(), pink: true });
+  if (p.visibility === 'summary-only') labels.push({ text: 'Company work' });
+  if (p.role) labels.push({ text: p.role, pink: true });
   return labels.slice(0, 2);
 }
 
@@ -30,9 +30,9 @@ function Card({ project, index }) {
             ))}
           </ul>
         </div>
-        <h3 className="pc__title">{project.title.toLowerCase()}</h3>
-        {sub && <p className="pc__sub">{sub.toLowerCase()}</p>}
-        <p className="pc__stat">{lead ? `${lead.value} ${lead.label}` : project.category.toLowerCase()}</p>
+        <h3 className="pc__title">{project.title}</h3>
+        {sub && <p className="pc__sub">{sub}</p>}
+        <p className="pc__stat">{lead ? `${lead.value} ${lead.label}` : project.category}</p>
       </Link>
     </Reveal>
   );
@@ -44,11 +44,11 @@ export default function Projects() {
       <div className="wrap">
         <header className="section__head">
           <h2 id="projects-title" className="section__title">
-            projects
+            Projects
           </h2>
           <p className="section__intro">
-            robots built for the ocean, the moon, the operating room and the field, and the perception software that
-            helps them see. tap one to open the case study.
+            Robots built for the ocean, the Moon, the operating room and the field, and the perception software that
+            helps them see. Tap one to open the case study.
           </p>
         </header>
 

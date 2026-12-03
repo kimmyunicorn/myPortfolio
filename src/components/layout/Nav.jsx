@@ -83,11 +83,11 @@ export default function Nav() {
     <>
       <div className="strip strip--pink">
         <p>
-          now: <strong>robotics engineer</strong> at graphen robotics
+          Now: <strong>Robotics Engineer</strong> at Graphen Robotics
         </p>
       </div>
       <div className="strip strip--black">
-        <p>new york city · m.s. mechatronics &amp; robotics @ nyu</p>
+        <p>New York City · M.S. Mechatronics &amp; Robotics @ NYU</p>
       </div>
 
       <header className="bar">
@@ -105,7 +105,7 @@ export default function Nav() {
           </button>
 
           <Link to="/#home" className="bar__mark" aria-label="Kimberly Camañero, home">
-            kc
+            KC
           </Link>
 
           <ul className="bar__icons" aria-label="Contact links">

@@ -6,10 +6,10 @@ export default function NotFound() {
     <main id="main" className="section" style={{ minHeight: '70svh', display: 'grid', placeItems: 'center' }}>
       <div className="wrap" style={{ display: 'grid', gap: 'var(--s2)', justifyItems: 'center', textAlign: 'center' }}>
         <SakuraOutline size={72} className="sway" />
-        <h1 className="script-title">this page drifted away</h1>
-        <p style={{ color: 'var(--soft-on-dark)' }}>the link may be old, or the project may have moved.</p>
+        <h1 className="script-title">This page drifted away</h1>
+        <p style={{ color: 'var(--soft-on-dark)' }}>The link may be old, or the project may have moved.</p>
         <Link to="/" className="btn">
-          go to the home page
+          Go to the home page
         </Link>
       </div>
     </main>

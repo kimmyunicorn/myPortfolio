@@ -32,8 +32,8 @@ export function MediaPlaceholder({ theme = 'sakura', label, className = '' }) {
         <SakuraOutline size={34} className="ph__b3" />
       </div>
       <p className="ph__label">
-        <span>{label.toLowerCase()}</span>
-        <span>coming soon</span>
+        <span>{label}</span>
+        <span>Coming soon</span>
       </p>
     </div>
   );

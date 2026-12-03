@@ -4,22 +4,22 @@ import './about.css';
 
 // Copy is written in Kimberly's voice from the background she provided — edit freely.
 const lab = [
-  'robotics',
-  'computer vision',
-  'artificial intelligence',
-  'autonomous systems',
-  'embedded systems',
-  'software engineering',
-  'human–robot interaction',
-  'aerospace and space robotics',
+  'Robotics',
+  'Computer vision',
+  'Artificial intelligence',
+  'Autonomous systems',
+  'Embedded systems',
+  'Software engineering',
+  'Human–robot interaction',
+  'Aerospace and space robotics',
 ];
 
 const education = [
-  { school: 'new york university', detail: 'master’s in mechatronics and robotics', status: 'in progress' },
+  { school: 'New York University', detail: 'Master’s in Mechatronics and Robotics', status: 'In progress' },
   {
-    school: 'uc santa cruz',
-    detail: 'robotics engineering and computer engineering, minor in electrical engineering',
-    status: 'undergraduate',
+    school: 'UC Santa Cruz',
+    detail: 'Robotics Engineering and Computer Engineering, minor in Electrical Engineering',
+    status: 'Undergraduate',
   },
 ];
 
@@ -29,14 +29,14 @@ export default function About() {
       <div className="wrap">
         <header className="section__head">
           <h2 id="about-title" className="section__title">
-            about me
+            About me
           </h2>
         </header>
 
         <div className="about__grid">
           <div className="about__lead">
             <Reveal as="p" className="about__statement">
-              i like the moment code leaves the screen and starts moving something real.
+              I like the moment code leaves the screen and starts moving something real.
             </Reveal>
             <Reveal delay={120}>
               <IdCard />
@@ -77,7 +77,7 @@ export default function About() {
 
         <div className="about__shelves">
           <Reveal className="about__shelf">
-            <h3>in the lab</h3>
+            <h3>In the lab</h3>
             <ul className="tags">
               {lab.map((x) => (
                 <li className="tag" key={x}>
@@ -89,7 +89,7 @@ export default function About() {
         </div>
 
         <p className="about__ps">
-          p.s. I also actually really want to be an actress, so if you have any connections, please let me know. I’d
+          P.S. I also actually really want to be an actress, so if you have any connections, please let me know. I’d
           love to audition! :)
         </p>
       </div>

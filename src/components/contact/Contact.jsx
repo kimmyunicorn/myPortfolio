@@ -16,10 +16,10 @@ export default function Contact() {
         <SakuraOutline size={46} className="contact__bloom contact__bloom--2 sway" style={{ '--sway-delay': '-2s' }} />
 
         <h2 id="contact-title" className="script-title contact__title">
-          let’s build something extraordinary
+          Let’s build something extraordinary
         </h2>
         <p className="contact__lead">
-          i’m always glad to talk about robotics, perception, and ambitious projects that need someone who can work
+          I’m always glad to talk about robotics, perception, and ambitious projects that need someone who can work
           across software and hardware.
         </p>
 
@@ -33,7 +33,7 @@ export default function Contact() {
                   {...(s.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 >
                   <SocialIcon id={s.id} />
-                  {s.label.toLowerCase()}
+                  {s.label}
                 </a>
               </li>
             ) : null,
@@ -42,23 +42,23 @@ export default function Contact() {
 
         {/* "Notice of appointment" slip */}
         <div className="notice">
-          <p className="notice__head">notice of appointment</p>
+          <p className="notice__head">Notice of appointment</p>
           <dl className="notice__fields">
             <div>
-              <dt>appointment</dt>
-              <dd>whenever you’re ready</dd>
+              <dt>Appointment</dt>
+              <dd>Whenever you’re ready</dd>
             </div>
             <div>
-              <dt>location</dt>
-              <dd>new york city, or online</dd>
+              <dt>Location</dt>
+              <dd>New York City, or online</dd>
             </div>
             <div>
-              <dt>please bring</dt>
-              <dd>your most ambitious robot idea</dd>
+              <dt>Please bring</dt>
+              <dd>Your most ambitious robot idea</dd>
             </div>
           </dl>
           <span className="pill notice__stamp" aria-hidden="true">
-            approved
+            Approved
           </span>
         </div>
       </div>
@@ -66,9 +66,9 @@ export default function Contact() {
       <div className="contact__base">
         <div className="wrap contact__base-inner">
           <p>
-            © {year} {site.name.toLowerCase()}
+            © {year} {site.name}
           </p>
-          <a href="#home">back to top</a>
+          <a href="#home">Back to top</a>
         </div>
       </div>
     </footer>
