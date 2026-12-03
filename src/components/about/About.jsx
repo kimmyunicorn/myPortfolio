@@ -56,7 +56,7 @@ export default function About() {
               bring that work into advanced robotics and aerospace.
             </Reveal>
             <Reveal as="p" delay={160}>
-              For my senior capstone, I built an underwater robot, and it made me fall in love with exploring places
+              For my senior capstone, I built an underwater ROV, and it made me fall in love with exploring places
               people can’t easily reach. I want to take that passion off this planet: one day I want to help explore the
               ocean under the ice of Europa, Jupiter’s moon, by building a rover for oceans out of this world.
             </Reveal>

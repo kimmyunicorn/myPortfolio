@@ -193,16 +193,16 @@
 /* Straight K drawn to match the pink curly letters */
 .hero__k {
   display: inline-block;
-  width: 0.46em;
-  height: 0.74em;
-  margin-right: 0.04em;
-  vertical-align: -0.02em;
+  width: 0.66em;
+  height: 0.8em;
+  margin-right: 0.02em;
+  vertical-align: -0.06em;
   overflow: visible;
 }
 .hero__k path {
   fill: none;
   stroke: var(--pink);
-  stroke-width: 13;
+  stroke-width: 10;
   stroke-linecap: round;
   stroke-linejoin: round;
 }

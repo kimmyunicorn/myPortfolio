@@ -98,7 +98,7 @@ export const experience = [
   },
   {
     id: 'skanska',
-    org: 'Skanska',
+    org: 'Skanska USA',
     role: 'Civil Engineering Intern',
     location: null,
     period: 'Summer 2025',
@@ -119,17 +119,6 @@ export const experience = [
     verify: ['Season or months, and location.'],
   },
   {
-    id: 'lausd',
-    org: 'Los Angeles Unified School District',
-    role: 'Electrical Engineering Intern',
-    location: 'Los Angeles',
-    period: 'Summer 2023',
-    kind: 'work',
-    focus: [],
-    details: null,
-    verify: ['A line on what you worked on.'],
-  },
-  {
     id: 'energy-coalition',
     org: 'The Energy Coalition',
     role: 'Electrical Engineering Intern',
@@ -139,5 +128,16 @@ export const experience = [
     focus: [],
     details: null,
     verify: ['Location and a line on what you worked on.'],
+  },
+  {
+    id: 'lausd',
+    org: 'Los Angeles Unified School District',
+    role: 'Electrical Engineering Intern',
+    location: 'Los Angeles',
+    period: 'Summer 2022',
+    kind: 'work',
+    focus: [],
+    details: null,
+    verify: ['A line on what you worked on.'],
   },
 ];

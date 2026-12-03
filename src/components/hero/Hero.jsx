@@ -68,10 +68,10 @@ export default function Hero() {
         <h1 id="hero-title" className="hero__name">
           <span className="hero__line hero__line--1">
             <span>
-              {/* A straight, hand-drawn K (the curly font's K bends too much) */}
+              {/* Hand-drawn K: straight lines with spiral ends */}
               <span className="visually-hidden">K</span>
-              <svg className="hero__k" viewBox="0 0 60 100" aria-hidden="true" focusable="false">
-                <path d="M14 8 L14 92 M50 10 L16 56 M27 42 L52 90" />
+              <svg className="hero__k" viewBox="-14 -10 100 120" aria-hidden="true" focusable="false">
+                <path d="M14 92 L14 14 C14 0 -6 -2 -6 12 C-6 22 6 22 6 14 M16 56 L50 14 C58 4 76 8 72 20 C69 29 58 26 60 19 M27 42 L48 84 C54 96 78 96 76 80 C74 68 58 70 61 81" />
               </svg>
               imberly
             </span>
