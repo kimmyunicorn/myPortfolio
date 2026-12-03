@@ -8,7 +8,6 @@ const FIELDS = [
   ['based in', 'new york city'],
   ['education', 'uc santa cruz · nyu (m.s. in progress)'],
   ['endorsements', 'computer vision, autonomy, embedded'],
-  ['off duty', 'guitar, piano, singing, acting'],
 ];
 
 export default function IdCard() {

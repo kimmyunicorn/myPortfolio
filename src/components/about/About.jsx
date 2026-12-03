@@ -13,7 +13,6 @@ const lab = [
   'human–robot interaction',
   'aerospace and space robotics',
 ];
-const life = ['acting', 'singing', 'guitar', 'piano', 'making videos', 'storytelling', 'travel', 'content creation'];
 
 const education = [
   { school: 'new york university', detail: 'master’s in mechatronics and robotics', status: 'in progress' },
@@ -81,16 +80,6 @@ export default function About() {
             <h3>in the lab</h3>
             <ul className="tags">
               {lab.map((x) => (
-                <li className="tag" key={x}>
-                  {x}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-          <Reveal className="about__shelf about__shelf--pink" delay={100}>
-            <h3>off the clock</h3>
-            <ul className="tags">
-              {life.map((x) => (
                 <li className="tag" key={x}>
                   {x}
                 </li>

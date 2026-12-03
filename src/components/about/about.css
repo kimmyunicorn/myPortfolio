@@ -49,7 +49,6 @@
 .about__shelves {
   margin-top: var(--s5);
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s2);
 }
 .about__shelf {

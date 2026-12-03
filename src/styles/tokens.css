@@ -9,7 +9,7 @@
 
 :root {
   /* Base */
-  --bg: #0e0c0d;             /* grainy black page */
+  --bg: #141213;             /* grainy charcoal-black page */
   --bg-raised: #1a1618;      /* slightly lifted black (panels) */
   --ink-on-dark: #f6eef1;    /* main text on black (17:1) */
   --soft-on-dark: #cbbfc5;   /* secondary text on black (10:1) */
