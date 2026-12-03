@@ -56,10 +56,9 @@ export default function About() {
               bring that work into advanced robotics and aerospace.
             </Reveal>
             <Reveal as="p" delay={160}>
-              I also have a big creative side. I act, sing, play guitar and piano, make videos and travel whenever I
-              can. Building a robot and putting on a performance feel like the same instinct to me: make something, try
-              it, refine it, and bring it to life in front of people. I’m happiest on projects that are a little too
-              ambitious.
+              For my senior capstone, I built an underwater robot, and it made me fall in love with exploring places
+              people can’t easily reach. I want to take that passion off this planet: one day I want to help explore the
+              ocean under the ice of Europa, Jupiter’s moon, by building a rover for oceans out of this world.
             </Reveal>
 
             <dl className="about__edu">
