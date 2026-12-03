@@ -17,7 +17,7 @@ function Block({ id, title, show, todo, children }) {
       <h2 id={`${id}-h`} className="cs__h">
         {title}
       </h2>
-      {show ? children : <p className="todo">To add: {todo}</p>}
+      {show ? children : <p className="todo">to add: {todo}</p>}
     </section>
   );
 }
@@ -50,67 +50,93 @@ export default function CaseStudy({ slug }) {
   const results = publicResults(p);
   const held = p.disclosure && !p.disclosure.approved && p.results?.length > 0;
   const meta = [
-    ['Organization', p.org],
-    ['Role', p.role],
-    ['When', p.period],
+    ['organization', p.org],
+    ['role', p.role],
+    ['when', p.period],
   ].filter(([, v]) => v);
   const idx = projects.findIndex((x) => x.slug === p.slug);
   const next = projects[(idx + 1) % projects.length];
   const gallery = p.media?.gallery || [];
   const wanted = (p.media?.wanted || []).slice(p.media?.hero ? 0 : 1);
+  const hasLinks = p.links?.github || p.links?.demo || p.links?.paper;
 
   return (
-    <main id="main" className={`cs cs--${p.theme}`}>
-      <header className="cs__hero">
-        <div className="wrap">
-          <Link to="/#projects" className="cs__back">
-            All projects
-          </Link>
-          <p className="cs__category">{p.category}</p>
-          <h1 className="cs__title">{p.title}</h1>
-          {meta.length > 0 && (
-            <dl className="cs__meta">
-              {meta.map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-        </div>
-        <div className="wrap">
-          <div className="cs__media" style={{ viewTransitionName: `media-${p.slug}` }}>
-            <ProjectMedia project={p} sizes="(max-width: 1320px) 100vw, 1320px" priority />
-          </div>
-        </div>
-      </header>
+    <main id="main" className="cs">
+      <div className="wrap">
+        {/* Breadcrumb, shop style */}
+        <nav className="cs__crumbs" aria-label="Breadcrumb">
+          <Link to="/#home">home</Link>
+          <span aria-hidden="true"> › </span>
+          <Link to="/#projects">projects</Link>
+          <span aria-hidden="true"> › </span>
+          <span aria-current="page">{p.title.toLowerCase()}</span>
+        </nav>
 
-      <div className="wrap cs__layout">
-        <div className="cs__content">
-          <Block id="overview" title="Overview" show>
-            <p className="cs__lead">{p.summary}</p>
+        {/* Product-page style header: media left, title and details right */}
+        <header className="cs__top">
+          <div className="cs__media" style={{ viewTransitionName: `media-${p.slug}` }}>
+            <ProjectMedia project={p} sizes="(max-width: 860px) 100vw, 560px" priority />
+            <ul className="cs__labels">
+              {p.visibility === 'summary-only' && <li className="pill">company work</li>}
+              {p.role && <li className="pill pill--pink">{p.role.toLowerCase()}</li>}
+            </ul>
+          </div>
+
+          <div className="cs__info">
+            <h1 className="script-title cs__title">{p.title.toLowerCase()}</h1>
+            <p className="cs__category">{p.category.toLowerCase()}</p>
+            {meta.length > 0 && (
+              <dl className="cs__meta">
+                {meta.map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {results[0] && (
+              <p className="cs__price">
+                {results[0].value} <span>{results[0].label}</span>
+              </p>
+            )}
             {p.visibility === 'summary-only' && (
               <p className="cs__notice">
-                This is company work, so I’m sharing a high-level summary only. No source code, data or internal
+                this is company work, so i’m sharing a high-level summary only. no source code, data or internal
                 details are published here.
               </p>
             )}
+            <div className="cs__actions">
+              {p.links?.github && (
+                <a className="btn" href={p.links.github} target="_blank" rel="noopener noreferrer">
+                  code on github
+                </a>
+              )}
+              <Link to="/#contact" className={`btn ${p.links?.github ? 'btn--ghost' : ''}`}>
+                ask me about it
+              </Link>
+            </div>
+          </div>
+        </header>
+
+        <div className="cs__content">
+          <Block id="overview" title="overview" show>
+            <p className="cs__lead">{p.summary}</p>
           </Block>
 
-          <Block id="challenge" title="Engineering challenge" show={Boolean(p.problem)} todo="the problem this project solves.">
+          <Block id="challenge" title="engineering challenge" show={Boolean(p.problem)} todo="the problem this project solves.">
             <p>{p.problem}</p>
           </Block>
 
-          <Block id="architecture" title="System architecture" show={Boolean(p.architecture?.stages?.length)} todo="the main stages of the system, or an architecture diagram.">
+          <Block id="architecture" title="system architecture" show={Boolean(p.architecture?.stages?.length)} todo="the main stages of the system, or an architecture diagram.">
             <Pipeline stages={p.architecture?.stages || []} />
           </Block>
 
-          <Block id="implementation" title="Technical implementation" show={Boolean(p.solution)} todo="how the system works.">
+          <Block id="implementation" title="technical implementation" show={Boolean(p.solution)} todo="how the system works.">
             <p>{p.solution}</p>
           </Block>
 
-          <Block id="technologies" title="Technologies" show={p.tech.length > 0 || Boolean(p.highlights?.length)} todo="tools, languages and hardware used.">
+          <Block id="technologies" title="technologies" show={p.tech.length > 0 || Boolean(p.highlights?.length)} todo="tools, languages and hardware used.">
             {p.tech.length > 0 && (
               <ul className="tags">
                 {p.tech.map((t) => (
@@ -129,11 +155,11 @@ export default function CaseStudy({ slug }) {
             )}
           </Block>
 
-          <Block id="role" title="My responsibilities" show={Boolean(p.contribution)} todo="what you personally owned.">
+          <Block id="role" title="my responsibilities" show={Boolean(p.contribution)} todo="what you personally owned.">
             <p>{p.contribution}</p>
           </Block>
 
-          <Block id="results" title="Results" show={results.length > 0 || held} todo="verified results, with how they were measured.">
+          <Block id="results" title="results" show={results.length > 0 || held} todo="verified results, with how they were measured.">
             {results.length > 0 ? (
               <ul className="cs__results">
                 {results.map((r) => (
@@ -145,57 +171,57 @@ export default function CaseStudy({ slug }) {
                 ))}
               </ul>
             ) : (
-              <p>Measured results are available on request.</p>
+              <p>measured results are available on request.</p>
             )}
           </Block>
 
-          <Block id="lessons" title="Lessons learned" show={Boolean(p.lessons)} todo="one or two things this project taught you.">
+          <Block id="lessons" title="lessons learned" show={Boolean(p.lessons)} todo="one or two things this project taught you.">
             <p>{p.lessons}</p>
           </Block>
 
           {(gallery.length > 0 || wanted.length > 0) && (
-          <section id="gallery" className="cs__block" aria-labelledby="gallery-h">
-            <h2 id="gallery-h" className="cs__h">
-              Media
-            </h2>
-            <div className="cs__gallery">
-              {gallery.map((img) => (
-                <figure key={img.key}>
-                  <ResponsiveImage image={img} sizes="(max-width: 860px) 100vw, 50vw" />
-                  {img.caption && <figcaption>{img.caption}</figcaption>}
-                </figure>
-              ))}
-              {wanted.map((w) => (
-                <MediaPlaceholder key={w} theme={p.theme} label={w} className="cs__ph" />
-              ))}
-            </div>
-          </section>
+            <section id="gallery" className="cs__block" aria-labelledby="gallery-h">
+              <h2 id="gallery-h" className="cs__h">
+                media
+              </h2>
+              <div className="cs__gallery">
+                {gallery.map((img) => (
+                  <figure key={img.key}>
+                    <ResponsiveImage image={img} sizes="(max-width: 860px) 100vw, 50vw" />
+                    {img.caption && <figcaption>{img.caption}</figcaption>}
+                  </figure>
+                ))}
+                {wanted.map((w) => (
+                  <MediaPlaceholder key={w} theme={p.theme} label={w} className="cs__ph" />
+                ))}
+              </div>
+            </section>
           )}
 
-          {(p.links?.github || p.links?.demo || p.links?.paper) && (
+          {hasLinks && (
             <section id="links" className="cs__block" aria-labelledby="links-h">
               <h2 id="links-h" className="cs__h">
-                Links
+                links
               </h2>
               <ul className="cs__links">
                 {p.links.github && (
                   <li>
                     <a className="btn btn--ghost" href={p.links.github} target="_blank" rel="noopener noreferrer">
-                      Code on GitHub
+                      code on github
                     </a>
                   </li>
                 )}
                 {p.links.demo && (
                   <li>
                     <a className="btn btn--ghost" href={p.links.demo} target="_blank" rel="noopener noreferrer">
-                      Watch the demo
+                      watch the demo
                     </a>
                   </li>
                 )}
                 {p.links.paper && (
                   <li>
                     <a className="btn btn--ghost" href={p.links.paper} target="_blank" rel="noopener noreferrer">
-                      Read the paper
+                      read the paper
                     </a>
                   </li>
                 )}
@@ -206,10 +232,10 @@ export default function CaseStudy({ slug }) {
       </div>
 
       {next && next.slug !== p.slug && (
-        <Link to={`/projects/${next.slug}`} className={`cs__next cs__next--${next.theme}`}>
+        <Link to={`/projects/${next.slug}`} className="cs__next">
           <span className="wrap">
-            <small>Next project</small>
-            <span className="cs__next-title">{next.title}</span>
+            <small>next project ›</small>
+            <span className="cs__next-title">{next.title.toLowerCase()}</span>
           </span>
         </Link>
       )}

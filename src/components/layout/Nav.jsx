@@ -1,41 +1,71 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { navigation } from '../../data/navigation.js';
-import { useActiveSection } from '../../hooks/motion.js';
-import { Link, useRouter } from '../../lib/router.jsx';
+import { projects } from '../../data/projects.js';
+import { socials } from '../../data/socials.js';
+import { Link } from '../../lib/router.jsx';
+import SocialIcon from '../ui/SocialIcon.jsx';
 import './nav.css';
 
-const IDS = navigation.map((n) => n.id);
-const NONE = [];
+// Sub-menus that open inside the drawer (like a shop's "music ▾" section).
+const SUBMENUS = {
+  projects: projects.map((p) => ({ to: `/projects/${p.slug}`, label: p.title })),
+  contact: socials.filter((s) => s.href).map((s) => ({ href: s.href, label: s.label })),
+};
+
+function DrawerItem({ item, close }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const sub = SUBMENUS[item.id];
+
+  if (!sub) {
+    return (
+      <li className="drawer__item">
+        <Link to={`/#${item.id}`} className="drawer__link" onClick={close}>
+          {item.label}
+        </Link>
+      </li>
+    );
+  }
+  return (
+    <li className={`drawer__item ${open ? 'is-open' : ''}`}>
+      <div className="drawer__row">
+        <Link to={`/#${item.id}`} className="drawer__link" onClick={close}>
+          {item.label}
+        </Link>
+        <button
+          className="drawer__chev"
+          aria-expanded={open}
+          aria-controls={id}
+          aria-label={`${open ? 'Hide' : 'Show'} ${item.label} links`}
+          onClick={() => setOpen((o) => !o)}
+        />
+      </div>
+      <ul id={id} className="drawer__sub" hidden={!open}>
+        {sub.map((s) =>
+          s.to ? (
+            <li key={s.label}>
+              <Link to={s.to} onClick={close}>
+                {s.label}
+              </Link>
+            </li>
+          ) : (
+            <li key={s.label}>
+              <a href={s.href} {...(s.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                {s.label}
+              </a>
+            </li>
+          ),
+        )}
+      </ul>
+    </li>
+  );
+}
 
 export default function Nav() {
-  const { path } = useRouter();
-  const onHome = path === '/';
-  const active = useActiveSection(onHome ? IDS : NONE);
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const barRef = useRef(null);
+  const close = () => setOpen(false);
 
-  // Page scroll progress → CSS var (no re-render) + "scrolled" state for the bar background.
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      barRef.current?.style.setProperty('--page', max > 0 ? (window.scrollY / max).toFixed(4) : 0);
-      setScrolled(window.scrollY > 24);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, [path]);
-
-  // Close the mobile menu on Escape and lock background scroll while open.
+  // Escape closes the drawer; lock background scroll while it's open.
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => e.key === 'Escape' && setOpen(false);
@@ -47,46 +77,66 @@ export default function Nav() {
     };
   }, [open]);
 
-  return (
-    <header
-      ref={barRef}
-      className={`nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}
-    >
-      <div className="nav__inner wrap">
-        <Link to="/#home" className="nav__mark" aria-label="Kimberly Camanero, home" onClick={() => setOpen(false)}>
-          <span aria-hidden="true">K</span>
-          <span aria-hidden="true">C</span>
-        </Link>
+  const links = socials.filter((s) => s.href);
 
-        <nav aria-label="Primary" className="nav__links" id="primary-nav">
-          <ul>
-            {navigation.map((item) => (
-              <li key={item.id}>
-                <Link
-                  to={`/#${item.id}`}
-                  className="nav__link"
-                  aria-current={onHome && active === item.id ? 'true' : undefined}
-                  onClick={() => setOpen(false)}
+  return (
+    <>
+      <div className="strip strip--pink">
+        <p>
+          now: <strong>robotics engineer</strong> at graphen robotics
+        </p>
+      </div>
+      <div className="strip strip--black">
+        <p>new york city · m.s. mechatronics &amp; robotics @ nyu</p>
+      </div>
+
+      <header className="bar">
+        <div className="bar__inner">
+          <button
+            className="bar__menu"
+            aria-expanded={open}
+            aria-controls="site-drawer"
+            onClick={() => setOpen(true)}
+          >
+            <span className="visually-hidden">Open menu</span>
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+          </button>
+
+          <Link to="/#home" className="bar__mark" aria-label="Kimberly Camanero, home">
+            kc
+          </Link>
+
+          <ul className="bar__icons" aria-label="Contact links">
+            {links.map((s) => (
+              <li key={s.id}>
+                <a
+                  href={s.href}
+                  aria-label={s.label}
+                  {...(s.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 >
-                  {item.label}
-                </Link>
+                  <SocialIcon id={s.id} size={19} />
+                </a>
               </li>
             ))}
           </ul>
-        </nav>
+        </div>
+      </header>
 
-        <button
-          className="nav__toggle"
-          aria-expanded={open}
-          aria-controls="primary-nav"
-          onClick={() => setOpen((o) => !o)}
-        >
-          <span className="visually-hidden">{open ? 'Close menu' : 'Open menu'}</span>
-          <span className="nav__toggle-line nav__toggle-line--a" aria-hidden="true" />
-          <span className="nav__toggle-line nav__toggle-line--b" aria-hidden="true" />
-        </button>
+      <div className={`drawer-wrap ${open ? 'is-open' : ''}`} aria-hidden={!open}>
+        <button className="drawer__scrim" tabIndex={-1} aria-label="Close menu" onClick={close} />
+        <nav id="site-drawer" className="drawer" aria-label="Primary" inert={!open}>
+          <button className="drawer__close" onClick={close}>
+            <span className="visually-hidden">Close menu</span>
+          </button>
+          <ul className="drawer__list">
+            {navigation.map((item) => (
+              <DrawerItem key={item.id} item={item} close={close} />
+            ))}
+          </ul>
+        </nav>
       </div>
-      <div className="nav__progress" aria-hidden="true" />
-    </header>
+    </>
   );
 }

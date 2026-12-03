@@ -2,21 +2,20 @@ import { useEffect, useRef, useState } from 'react';
 import { portrait, srcSet, asset } from '../../config/assets.js';
 import { site } from '../../config/site.js';
 import { usePointerParallax, usePrefersReducedMotion } from '../../hooks/motion.js';
-import { DoodleStar, HoloSticker, PetalField, Planet, Rocket, Sparkle, StarField } from '../sakura/Sakura.jsx';
+import { SakuraOutline } from '../sakura/Sakura.jsx';
 import Typewriter from '../ui/Typewriter.jsx';
 import './hero.css';
 
 const SIZES = '(max-width: 760px) 92vw, 44vw';
 
-// Twinkling doodle stars around the stage: [left %, top %, size px, kind, tone, twinkle delay s]
-const STARS = [
-  [46, 14, 30, 'doodle', 'gold', 0],
-  [88, 50, 22, 'doodle', 'pink', 0.8],
-  [38, 46, 16, 'sparkle', 'green', 1.4],
-  [80, 70, 18, 'sparkle', 'lavender', 0.4],
-  [94, 28, 14, 'sparkle', 'gold', 2],
-  [30, 10, 12, 'sparkle', 'pink', 1.1],
-  [70, 8, 16, 'sparkle', 'green', 1.8],
+// Larger sakura doodles that sway around the hero: [left %, top %, size px, delay s]
+const BLOOMS = [
+  [6, 10, 70, 0],
+  [44, 6, 46, 1.2],
+  [90, 14, 84, 0.6],
+  [34, 62, 54, 2.1],
+  [93, 66, 58, 1.6],
+  [70, 86, 40, 0.9],
 ];
 
 export default function Hero() {
@@ -25,7 +24,7 @@ export default function Hero() {
   const reduced = usePrefersReducedMotion();
   usePointerParallax(ref);
 
-  // Start the entrance once display fonts are in (avoids the name re-flowing mid-animation).
+  // Start the entrance once fonts are in (avoids the name re-flowing mid-animation).
   useEffect(() => {
     let done = false;
     const go = () => !done && ((done = true), setReady(true));
@@ -34,7 +33,7 @@ export default function Hero() {
     return () => clearTimeout(t);
   }, []);
 
-  // Hero scroll progress (0 at top → 1 after one hero-height) for a gentle depth drift.
+  // Gentle depth drift on scroll.
   useEffect(() => {
     const el = ref.current;
     if (!el || reduced) return;
@@ -57,39 +56,21 @@ export default function Hero() {
   return (
     <section id="home" ref={ref} className={`hero ${ready ? 'is-ready' : ''}`} aria-labelledby="hero-title">
       <div className="hero__stage">
-        {/* A soft pink universe: pastel nebula clouds + coloured star dots */}
-        <div className="hero__nebula" aria-hidden="true">
-          <span className="hero__cloud hero__cloud--pink" />
-          <span className="hero__cloud hero__cloud--purple" />
-          <span className="hero__cloud hero__cloud--green" />
-          <span className="hero__cloud hero__cloud--magenta" />
+        <div className="hero__blooms" aria-hidden="true">
+          {BLOOMS.map(([x, y, s, d], i) => (
+            <span key={i} style={{ left: `${x}%`, top: `${y}%` }}>
+              <SakuraOutline size={s} className="sway" style={{ '--sway-delay': `${-d}s` }} />
+            </span>
+          ))}
         </div>
-        <StarField className="hero__starfield" count={110} seed={17} />
 
-        <Planet className="hero__planet" />
-        <Planet className="hero__moon hero__moon--green" />
-        <Planet className="hero__moon hero__moon--purple" />
-        <Rocket className="hero__rocket" />
-
-        <div className="hero__stars" aria-hidden="true">
-          {STARS.map(([x, y, s, kind, tone, d], i) => {
-            const Comp = kind === 'doodle' ? DoodleStar : Sparkle;
-            return (
-              <span key={i} className="hero__star" style={{ left: `${x}%`, top: `${y}%`, '--i': i }}>
-                <Comp size={s} tone={tone} className="twinkle" style={{ '--tw-delay': `${d}s` }} />
-              </span>
-            );
-          })}
-        </div>
-        <PetalField className="hero__petals hero__petals--far" count={10} seed={3} />
-
-        {/* Name sits entirely behind the portrait */}
+        {/* Name sits behind the portrait */}
         <h1 id="hero-title" className="hero__name">
           <span className="hero__line hero__line--1">
-            <span>Kimberly</span>
+            <span>kimberly</span>
           </span>
           <span className="hero__line hero__line--2">
-            <span>Camanero</span>
+            <span>camanero</span>
           </span>
         </h1>
 
@@ -106,40 +87,31 @@ export default function Hero() {
             decoding="async"
           />
         </picture>
-
-        {/* Holographic stickers, slapped on like a 2010 binder */}
-        <HoloSticker shape="star" size={86} className="hero__sticker hero__sticker--star holo--tilt" style={{ '--rot': '-14deg' }} />
-        <HoloSticker shape="heart" size={64} className="hero__sticker hero__sticker--heart holo--tilt" style={{ '--rot': '10deg' }} />
-        <HoloSticker shape="sparkle" size={52} className="hero__sticker hero__sticker--sparkle" />
-
-        <PetalField className="hero__petals hero__petals--near" count={5} seed={11} />
       </div>
 
       <div className="hero__intro">
         <ul className="hero__roles" aria-label="Roles">
-          {site.roles.map((r) => (
-            <li key={r}>{r}</li>
+          {site.roles.map((r, i) => (
+            <li key={r} className={`pill ${i === 0 ? 'pill--pink' : ''}`}>
+              {r}
+            </li>
           ))}
         </ul>
         <p className="hero__tagline">
-          <Typewriter text={site.tagline.toLowerCase()} start={ready} delay={1500} />
+          <Typewriter text={site.tagline.toLowerCase()} start={ready} delay={1300} />
         </p>
         <div className="hero__ctas">
           <a className="btn" href="#projects">
-            Explore my work
+            explore my work
           </a>
           <a className="btn btn--ghost" href="#about">
-            About me
+            about me
           </a>
           <a className="btn btn--ghost" href="#contact">
-            Contact
+            contact
           </a>
         </div>
       </div>
-
-      <a className="hero__cue" href="#about" aria-label="Scroll to About">
-        <span className="hero__cue-dot" aria-hidden="true" />
-      </a>
     </section>
   );
 }

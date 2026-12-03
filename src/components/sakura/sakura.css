@@ -254,3 +254,29 @@
 .holo--tilt {
   transform: rotate(var(--rot, -8deg));
 }
+
+/* ---------- Sakura outline doodles ---------- */
+.sakura-outline {
+  overflow: visible;
+  fill: none;
+  stroke: var(--pink);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+.sway {
+  animation: sway 7s ease-in-out infinite alternate;
+  animation-delay: var(--sway-delay, 0s);
+}
+@keyframes sway {
+  from {
+    transform: rotate(-12deg) translateY(0);
+  }
+  to {
+    transform: rotate(14deg) translateY(-10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sway {
+    animation: none;
+  }
+}

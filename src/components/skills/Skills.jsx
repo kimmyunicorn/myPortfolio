@@ -28,10 +28,10 @@ export default function Skills() {
       <div className="wrap">
         <header className="section__head">
           <h2 id="skills-title" className="section__title">
-            Skills
+            skills
           </h2>
           <p className="section__intro">
-            No progress bars. Pick a skill to see where it shows up in my work.
+            no progress bars. pick a skill to see where it shows up in my work.
           </p>
         </header>
 

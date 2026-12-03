@@ -216,3 +216,23 @@ export function HoloSticker({ shape = 'star', size = 64, className = '', style }
     </svg>
   );
 }
+
+/** Hand-drawn sakura outline (pink stroke, no fill), like doodles scattered on a page. */
+export function SakuraOutline({ size = 60, className = '', style }) {
+  return (
+    <svg
+      className={`sakura-outline ${className}`}
+      style={style}
+      width={size}
+      height={size}
+      viewBox="-38 -38 76 76"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {[0, 72, 144, 216, 288].map((a) => (
+        <path key={a} d={PETAL} transform={`rotate(${a})`} />
+      ))}
+      <circle r="4" />
+    </svg>
+  );
+}

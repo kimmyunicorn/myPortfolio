@@ -1,6 +1,6 @@
 # Kimberly Camanero — Portfolio
 
-An interactive portfolio for a robotics and software engineer, set in a light pink outer space with doodled rockets, ringed planets and twinkling stars. It has a hero with the name behind the portrait, a scroll-driven experience timeline, editorial project features, and a case-study page for each project.
+An interactive portfolio for a robotics and software engineer, styled like a pink merch shop: grainy black pages with pink sakura outlines, a pink header and slide-out menu, lowercase typewriter text, handwritten pink titles and pink product-style project cards. The hero's name sits behind the portrait, followed by a scroll-driven experience timeline, a project grid, and a case-study page for each project.
 
 **Stack:** React 19 · Vite 7 · plain CSS with design tokens · SVG/CSS animation · GitHub Pages · Cloudflare R2 for media.
 React is the only runtime dependency. All motion is CSS, IntersectionObserver and a few small hooks in `src/hooks/motion.js`. This keeps the bundle small, and it honors `prefers-reduced-motion` everywhere.
@@ -122,7 +122,7 @@ Everything recruiters read lives in `src/data/`:
 
 ## Design system
 
-All colors, type, spacing and motion values are tokens in `src/styles/tokens.css`. The fonts are Fraunces (display), Nunito (body) and Caveat (one handwritten note). The doodles (planet, rocket, stars, petals) are in `src/components/sakura/Sakura.jsx`.
+All colors, type, spacing and motion values are tokens in `src/styles/tokens.css`. The fonts are Courier Prime (all text) and Gochi Hand (handwritten titles). The sakura doodles are in `src/components/sakura/Sakura.jsx`.
 
 When `DesignLanguage.md` and `SakuraDesignLanguage.md` are added, reconcile the tokens with them.
 
